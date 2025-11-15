@@ -1,36 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Case Study Chatbot
 
-## Getting Started
+An AI-powered chatbot built with Next.js that allows users to upload case studies and ask questions about them using Google Gemini AI.
 
-First, run the development server:
+## Features
+
+- 📄 **Case Study Upload**: Paste your case study text directly into the interface
+- 💬 **AI-Powered Chat**: Ask questions about the case study and get intelligent responses
+- 🔄 **Streaming Responses**: Real-time streaming of AI responses for better UX
+- 🌓 **Dark Mode Support**: Automatic dark mode based on system preferences
+- 📱 **Responsive Design**: Works on desktop, tablet, and mobile devices
+- 🎨 **Modern UI**: Clean and intuitive interface with Tailwind CSS
+- 🆓 **Completely Free**: Uses Google Gemini's free tier (no credit card required!)
+
+## Setup Instructions
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Get Your Free Gemini API Key
+
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Click "Get API Key" or "Create API Key"
+3. Copy your API key
+
+### 3. Configure Gemini API Key
+
+Open the `.env.local` file in the root directory and add your Gemini API key:
+
+```env
+GEMINI_API_KEY=your-gemini-api-key-here
+```
+
+### 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Load a Case Study**:
 
-## Learn More
+   - Paste your case study text in the left panel
+   - Click "Load Case Study" to start
 
-To learn more about Next.js, take a look at the following resources:
+2. **Ask Questions**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   - Type your questions in the chat input
+   - The AI will respond based on the case study context
+   - Responses stream in real-time
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Manage Your Session**:
+   - Click "Clear Chat" to reset the conversation
+   - Click the trash icon to load a new case study
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework**: Next.js 16 with App Router
+- **UI**: React 19, Tailwind CSS
+- **AI**: Google Gemini 1.5 Flash (Free Tier)
+- **Icons**: Lucide React
+- **Language**: TypeScript
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Gemini Free Tier Benefits
+
+✅ **Completely Free** - No credit card required
+✅ **Generous Limits** - 15 requests per minute, 1,500 requests per day
+✅ **Fast & Intelligent** - Gemini 1.5 Flash model
+✅ **No Expiration** - Free tier doesn't expire
+
+## Project Structure
+
+```
+fai-chatbot/
+├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.ts      # API endpoint for chat
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   └── ChatInterface.tsx     # Main chat UI component
+├── .env.local               # Environment variables (create this)
+└── package.json
+```
+
+## API Endpoints
+
+### POST `/api/chat`
+
+Handles chat requests with streaming responses.
+
+**Request Body:**
+
+```json
+{
+  "messages": [{ "role": "user", "content": "Your question" }],
+  "caseStudy": "The case study text..."
+}
+```
+
+**Response:** Streaming text response from OpenAI
+
+## Customization
+
+### Change AI Model
+
+Edit `/app/api/chat/route.ts`:
+
+```typescript
+const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+// Change to "gemini-1.5-pro" for more advanced reasoning (slower, same free tier)
+```
+
+### Adjust System Prompt
+
+Edit the `systemMessage` in `/app/api/chat/route.ts` to customize AI behavior.
+
+### Modify UI Colors
+
+Edit `/components/ChatInterface.tsx` to customize the color scheme using Tailwind classes.
+
+## Deployment
+
+### Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import your repository on [Vercel](https://vercel.com)
+3. Add your `GEMINI_API_KEY` environment variable in Vercel project settings
+4. Deploy!
+
+## Environment Variables Reference
+
+| Variable         | Required | Description                                         |
+| ---------------- | -------- | --------------------------------------------------- |
+| `GEMINI_API_KEY` | Yes      | Your Google Gemini API key from aistudio.google.com |
+
+MIT
+
+## Contributing
+
+Contributions are welcome! Feel free to open issues or submit pull requests.
